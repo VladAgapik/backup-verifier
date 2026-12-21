@@ -1,0 +1,19 @@
+[server]
+headless = true
+runOnSave = false
+address = "127.0.0.1"
+fileWatcherType = "none"
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "light"
+primaryColor = "#12635d"
+backgroundColor = "#f6f8fa"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#182f40"
+font = "sans serif"
+
+[global]
+developmentMode = false
