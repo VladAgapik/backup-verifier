@@ -1,0 +1,27 @@
+-- Исходные источники, интервалы и эталоны комплекта. Только для пустой схемы.
+BEGIN;
+INSERT INTO backup_sources(id,name,system_type,directory_path,expected_interval_hours,active) VALUES(1,'Биллинг','Расчёты','backups/billing',24,1);
+INSERT INTO backup_sources(id,name,system_type,directory_path,expected_interval_hours,active) VALUES(2,'CRM','Обращения','backups/crm',12,1);
+INSERT INTO backup_sources(id,name,system_type,directory_path,expected_interval_hours,active) VALUES(3,'Сеть','Конфигурации','backups/network',24,1);
+INSERT INTO backup_sources(id,name,system_type,directory_path,expected_interval_hours,active) VALUES(4,'База оператора','Полная копия','backups/full',24,1);
+INSERT INTO verification_schedules(id,source_id,interval_minutes,enabled,last_run_at) VALUES(1,1,60,1,NULL);
+INSERT INTO verification_schedules(id,source_id,interval_minutes,enabled,last_run_at) VALUES(2,2,30,1,NULL);
+INSERT INTO verification_schedules(id,source_id,interval_minutes,enabled,last_run_at) VALUES(3,3,120,1,NULL);
+INSERT INTO verification_schedules(id,source_id,interval_minutes,enabled,last_run_at) VALUES(4,4,60,1,NULL);
+INSERT INTO backup_files(id,source_id,file_path,size_bytes,reference_sha256,first_seen_at,modified_at) VALUES(1,1,'billing_01.zip',97477,'e829fe2f6e87769f58f9fb1ac723406165d0109f0f10e26475736a0d89e669ba','2026-12-20T14:51:58.277484+00:00',NULL);
+INSERT INTO backup_files(id,source_id,file_path,size_bytes,reference_sha256,first_seen_at,modified_at) VALUES(2,1,'billing_02.zip',117676,'a3c781200f8e60022a3d7ac852428fba514c8312d458f85b89f5d4279bd8d57e','2026-12-20T14:51:58.279257+00:00',NULL);
+INSERT INTO backup_files(id,source_id,file_path,size_bytes,reference_sha256,first_seen_at,modified_at) VALUES(3,2,'crm_01.zip',24763,'fc418a4f9da3805b57f5d9dd5887874f77434a99a86b9988ee86fd9faac708c1','2026-12-20T14:51:58.285061+00:00',NULL);
+INSERT INTO backup_files(id,source_id,file_path,size_bytes,reference_sha256,first_seen_at,modified_at) VALUES(4,2,'crm_02.zip',26716,'f56de14fca55b7eba9c2e590c8e7b90d6a668c8271b995e9f4c9f7f8ffa5fbe7','2026-12-20T14:51:58.285608+00:00',NULL);
+INSERT INTO backup_files(id,source_id,file_path,size_bytes,reference_sha256,first_seen_at,modified_at) VALUES(5,3,'network_01.zip',4376,'59d381a7a19ae55a91009b2dbc8e79c8d57c0200db50ed1a00e9678aabb53135','2026-12-20T14:51:58.290695+00:00',NULL);
+INSERT INTO backup_files(id,source_id,file_path,size_bytes,reference_sha256,first_seen_at,modified_at) VALUES(6,3,'network_02.zip',4405,'58242bd203c0879316f059b97558f4c9b110979a586b6c9100ac2ed5422ed165','2026-12-20T14:51:58.290963+00:00',NULL);
+INSERT INTO backup_files(id,source_id,file_path,size_bytes,reference_sha256,first_seen_at,modified_at) VALUES(7,4,'full_01.zip',122693,'f4d69d03fde3d5c781bb7a3d3de4494feac67af8e0a7bc289f4c6242b8e9b58d','2026-12-20T14:51:58.308502+00:00',NULL);
+INSERT INTO backup_files(id,source_id,file_path,size_bytes,reference_sha256,first_seen_at,modified_at) VALUES(8,4,'full_02.zip',151873,'2804936da84dd0d6aa6bf59ca18e030d00bb36bca482a1fdc4b18d9adf84d583','2026-12-20T14:51:58.310685+00:00',NULL);
+INSERT INTO audit_events(id,action,details,created_at) VALUES(1,'REGISTER','#1 Биллинг · backups/billing · 24 ч · 60 мин','2026-12-20T14:51:58.267967+00:00');
+INSERT INTO audit_events(id,action,details,created_at) VALUES(2,'REFERENCE','Биллинг · приняты две контрольные суммы при комплектации','2026-12-20T14:51:58.279310+00:00');
+INSERT INTO audit_events(id,action,details,created_at) VALUES(3,'REGISTER','#2 CRM · backups/crm · 12 ч · 30 мин','2026-12-20T14:51:58.281622+00:00');
+INSERT INTO audit_events(id,action,details,created_at) VALUES(4,'REFERENCE','CRM · приняты две контрольные суммы при комплектации','2026-12-20T14:51:58.285634+00:00');
+INSERT INTO audit_events(id,action,details,created_at) VALUES(5,'REGISTER','#3 Сеть · backups/network · 24 ч · 120 мин','2026-12-20T14:51:58.288330+00:00');
+INSERT INTO audit_events(id,action,details,created_at) VALUES(6,'REFERENCE','Сеть · приняты две контрольные суммы при комплектации','2026-12-20T14:51:58.290982+00:00');
+INSERT INTO audit_events(id,action,details,created_at) VALUES(7,'REGISTER','#4 База оператора · backups/full · 24 ч · 60 мин','2026-12-20T14:51:58.293416+00:00');
+INSERT INTO audit_events(id,action,details,created_at) VALUES(8,'REFERENCE','База оператора · приняты две контрольные суммы при комплектации','2026-12-20T14:51:58.310736+00:00');
+COMMIT;
