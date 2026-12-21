@@ -1,0 +1,43 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.4.2, pluggy-1.7.0
+rootdir: backup-verifier
+collecting ... collected 36 items
+
+tests/test_app.py::test_operator_routes PASSED                           [  2%]
+tests/test_service.py::test_catalog PASSED                               [  5%]
+tests/test_service.py::test_repacked_and_stale PASSED                    [  8%]
+tests/test_service.py::test_schedule PASSED                              [ 11%]
+tests/test_service.py::test_enabled_flags_and_lock PASSED                [ 13%]
+tests/test_service.py::test_reference_does_not_change_history PASSED     [ 16%]
+tests/test_service.py::test_new_source_and_rotation PASSED               [ 19%]
+tests/test_service.py::test_audit_and_alert PASSED                       [ 22%]
+tests/test_service.py::test_transaction_rolls_back PASSED                [ 25%]
+tests/test_service.py::test_cli_outside_working_dir PASSED               [ 27%]
+tests/test_service.py::test_missing_does_not_create PASSED               [ 30%]
+tests/test_service.py::test_operator_readonly_and_copy PASSED            [ 33%]
+tests/test_service.py::test_no_implicit_run PASSED                       [ 36%]
+tests/test_service.py::test_reject_duplicate_source PASSED               [ 38%]
+tests/test_verifier.py::test_hash_and_no_reference PASSED                [ 41%]
+tests/test_verifier.py::test_broken_crc PASSED                           [ 44%]
+tests/test_verifier.py::test_missing_empty_broken PASSED                 [ 47%]
+tests/test_verifier.py::test_name_policy[../outside.txt] PASSED          [ 50%]
+tests/test_verifier.py::test_name_policy[/rooted] PASSED                 [ 52%]
+tests/test_verifier.py::test_name_policy[C:/bad.txt] PASSED              [ 55%]
+tests/test_verifier.py::test_name_policy[dir\\file] PASSED               [ 58%]
+tests/test_verifier.py::test_name_policy[dir/../x] PASSED                [ 61%]
+tests/test_verifier.py::test_name_policy[NUL.txt] PASSED                 [ 63%]
+tests/test_verifier.py::test_name_policy[ads:a] PASSED                   [ 66%]
+tests/test_verifier.py::test_name_policy[a//b] PASSED                    [ 69%]
+tests/test_verifier.py::test_name_policy[foo./x] PASSED                  [ 72%]
+tests/test_verifier.py::test_special_member_and_conflicts PASSED         [ 75%]
+tests/test_verifier.py::test_limits[opts0] PASSED                        [ 77%]
+tests/test_verifier.py::test_limits[opts1] PASSED                        [ 80%]
+tests/test_verifier.py::test_limits[opts2] PASSED                        [ 83%]
+tests/test_verifier.py::test_limits[opts3] PASSED                        [ 86%]
+tests/test_verifier.py::test_limits[opts4] PASSED                        [ 88%]
+tests/test_verifier.py::test_cleanup_after_success_and_crc PASSED        [ 91%]
+tests/test_verifier.py::test_boundary PASSED                             [ 94%]
+tests/test_verifier.py::test_invalid_database PASSED                     [ 97%]
+tests/test_verifier.py::test_foreign_key_check PASSED                    [100%]
+
+============================== 36 passed in 2.55s ==============================
